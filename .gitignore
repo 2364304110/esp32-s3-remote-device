@@ -1,0 +1,18 @@
+# ESP-IDF build output
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+dependencies.lock
+
+# IDE and OS files
+.vscode/
+.clangd
+.DS_Store
+Thumbs.db
+
+# Local credentials and private configuration
+secrets.h
+secrets.*
+!secrets.example.h
+
