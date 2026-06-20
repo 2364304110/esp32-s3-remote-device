@@ -32,3 +32,7 @@ Wi-Fi credentials are not stored in this repository or compiled into the
 public OTA firmware. The firmware reads an existing station configuration from
 ESP32 NVS.
 
+## Firmware versions
+
+- `2.0.0`: MQTT telemetry, remote buzzer control, and HTTPS OTA
+- `2.0.1`: Adds `uptime_seconds` to each telemetry message

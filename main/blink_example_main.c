@@ -26,7 +26,7 @@
 #define WIFI_CONNECTED_BIT BIT0
 #define MQTT_CONNECTED_BIT BIT1
 #define MQTT_BROKER_URI "mqtt://broker.emqx.io:1883"
-#define FIRMWARE_VERSION "2.0.0"
+#define FIRMWARE_VERSION "2.0.1"
 
 static const char *TAG = "DHT22";
 static portMUX_TYPE dht22_mux = portMUX_INITIALIZER_UNLOCKED;
@@ -342,12 +342,14 @@ void app_main(void)
 
             EventBits_t bits = xEventGroupGetBits(wifi_event_group);
             if ((bits & MQTT_CONNECTED_BIT) != 0) {
-                char payload[128];
+                char payload[160];
+                long long uptime_seconds = esp_timer_get_time() / 1000000;
                 snprintf(payload, sizeof(payload),
                          "{\"version\":\"%s\",\"temperature\":%.1f,"
-                         "\"humidity\":%.1f,\"buzzer\":\"%s\"}",
+                         "\"humidity\":%.1f,\"buzzer\":\"%s\","
+                         "\"uptime_seconds\":%lld}",
                          FIRMWARE_VERSION, temperature, humidity,
-                         buzzer_on ? "ON" : "OFF");
+                         buzzer_on ? "ON" : "OFF", uptime_seconds);
                 int message_id = esp_mqtt_client_publish(
                     mqtt_client, mqtt_topic, payload, 0, 1, 0);
                 ESP_LOGI(TAG, "MQTT published, message_id=%d: %s",
